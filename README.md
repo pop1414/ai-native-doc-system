@@ -91,6 +91,14 @@ skills/to-issues
 
 然后在目标仓库中运行 `setup-ai-document-system`，生成该仓库自己的 `AGENTS.md` 和 `docs/agents/*.md` 配置。
 
+### 首次使用顺序
+
+1. 安装或复制需要的 skills 到目标仓库。
+2. 运行 `setup-ai-document-system`，建立 `AGENTS.md` 和 `docs/agents/*.md`。
+3. 使用 `grill-with-docs` 收敛领域语言、边界和长期决策。
+4. 按需要运行 `to-prd -> to-plan（可选）-> to-spec -> to-issues`。
+5. 执行阶段根据任务选择 `diagnose`、`tdd`、`triage`、`prototype`、`zoom-out` 或 `improve-codebase-architecture`。
+
 ## 验证
 
 修改 skill、manifest 或 README 后，运行：
@@ -98,6 +106,8 @@ skills/to-issues
 ```bash
 node scripts/validate-skills.mjs
 ```
+
+后续可在 `fixtures/minimal-target/` 增加一个最小目标仓库样例，用来验证这些 skills 假设的文档结构：`AGENTS.md`、`docs/agents/*.md`、`CONTEXT.md`、`docs/features/<feature>/PRD.md`、`SPEC.md` 和 `issues/`。这个 fixture 应作为 smoke test 输入，而不是新的工作流规范；真正的规范仍以 `docs/AI_DOCUMENT_SYSTEM.md` 为准。
 
 ## 授权与来源
 
