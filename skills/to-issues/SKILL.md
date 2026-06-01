@@ -7,7 +7,7 @@ description: 使用 tracer-bullet vertical slices，把 `docs/features/<feature>
 
 使用 vertical slices（tracer bullets）把计划拆成可独立领取的 issue tracker issues。
 
-Document workflow、issue tracker 和 triage label vocabulary 应该已经提供给你；如果没有，运行 `/setup-matt-pocock-skills`。
+Document workflow、issue tracker 和 triage label vocabulary 应该已经提供给你；如果没有，运行 `/setup-ai-document-system`。
 
 ## Process
 

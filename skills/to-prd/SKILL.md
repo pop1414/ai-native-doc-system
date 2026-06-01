@@ -5,7 +5,7 @@ description: 将当前 conversation context 转成 `docs/features/<feature>/PRD.
 
 这个 skill 使用当前 conversation context 和 codebase understanding 产出 PRD。默认写入 `docs/features/<feature>/PRD.md`。**不要**访谈用户，只综合你已经知道的内容；只有核心用户问题或功能边界无法判断时，才问一个阻塞性问题。
 
-Repo 的 document workflow、issue tracker 和 triage label vocabulary 应该已经提供给你；如果没有，运行 `/setup-matt-pocock-skills`。
+Repo 的 document workflow、issue tracker 和 triage label vocabulary 应该已经提供给你；如果没有，运行 `/setup-ai-document-system`。
 
 ## Process
 
