@@ -978,6 +978,15 @@ to-issues
   └── 把 SPEC.md / PLAN.md 拆成 docs/features/<feature>/issues/ 下的 vertical slices
 ```
 
+**配套 engineering skills：**
+
+- `diagnose`：诊断 bug / 性能回退时读取同一套 repo docs，并把 Spec / Issue 中的验证命令作为反馈环来源。
+- `tdd`：围绕 PRD / PLAN / SPEC / Issue 的可观察行为做 red-green-refactor。
+- `triage`：使用 `docs/agents/issue-tracker.md` 和 `docs/agents/triage-labels.md` 管理 issue state。
+- `zoom-out`：把相关 modules、callers、domain terms、feature docs 和 ADRs 放到同一张地图里。
+- `improve-codebase-architecture`：基于 `CONTEXT.md` 和 ADR 寻找 deepening opportunities。
+- `prototype`：验证状态模型、业务逻辑或 UI 方向，并把结论回写到 PRD / Spec / ADR 的正确层级。
+
 **分工边界：**
 
 | Skill | 写入位置 | 不应承担的职责 |

@@ -1,0 +1,25 @@
+{
+  "name": "ai-native-doc-system",
+  "skills": [
+    "./skills/setup-ai-document-system",
+    "./skills/grill-with-docs",
+    "./skills/to-prd",
+    "./skills/to-plan",
+    "./skills/to-spec",
+    "./skills/to-issues",
+    "./skills/diagnose",
+    "./skills/tdd",
+    "./skills/triage",
+    "./skills/zoom-out",
+    "./skills/improve-codebase-architecture",
+    "./skills/prototype",
+    "./skills/caveman",
+    "./skills/grill-me",
+    "./skills/handoff",
+    "./skills/write-a-skill",
+    "./skills/git-guardrails-claude-code",
+    "./skills/migrate-to-shoehorn",
+    "./skills/scaffold-exercises",
+    "./skills/setup-pre-commit"
+  ]
+}
