@@ -5,6 +5,8 @@ Repo 中的 `.out-of-scope/` 目录保存被拒绝 feature requests 的持久记
 1. **Institutional memory** — 记录为什么某个 feature 被拒绝，避免 issue 关闭后理由丢失
 2. **Deduplication** — 当新 issue 与既往拒绝匹配时，skill 可以指出之前的决策，而不是重新争论
 
+`.out-of-scope/` 是 repo-local knowledge base，不替代 issue tracker。外部 tracker 仍通过 comment/note 关闭 issue；local markdown tracker 则在 `docs/features/<feature>/issues/<NN>-slug.md` 中记录 triage outcome，并链接到对应 `.out-of-scope/<concept>.md`。
+
 ## Directory structure
 
 ```
@@ -89,7 +91,7 @@ Maintainer 可能会：
 2. 检查是否已有匹配的 `.out-of-scope/` 文件
 3. 如果有：把新 issue 追加到 “Prior requests” list
 4. 如果没有：用 concept name、decision、reason 和第一个 prior request 创建新文件
-5. 在 issue 上发布 comment，解释决策并提到 `.out-of-scope/` 文件
+5. 按 configured issue tracker 发布 note/comment；如果使用 local markdown tracker，则写入对应 issue file。说明决策并提到 `.out-of-scope/` 文件
 6. 使用 `wontfix` label 关闭 issue
 
 ## Updating or removing out-of-scope files

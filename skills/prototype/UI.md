@@ -97,7 +97,7 @@ Behaviour：
 
 ### 6. Capture the answer and clean up
 
-一旦某个 variant 胜出，记录它是哪一个以及为什么（commit message、ADR、issue，或如果 AFK 运行且用户尚未回应，就放在 prototype 旁边的 `NOTES.md`）。然后：
+一旦某个 variant 胜出，记录它是哪一个以及为什么。按主 `SKILL.md` 的规则把结论写回正确层级：产品范围进 PRD，行为和验收规则进 Spec，交付拆分进 Issue，hard-to-reverse trade-off 才进 ADR。如果用户尚未回应，才在 prototype 旁边留下 `NOTES.md` placeholder，并在清理 prototype 前吸收进正式文档。然后：
 
 - **Sub-shape A** — 删除失败 variants 和 switcher；把胜出的方案折进现有页面。
 - **Sub-shape B** — 把胜出的 variant 提升为真实 route，删除 throwaway route 和 switcher。

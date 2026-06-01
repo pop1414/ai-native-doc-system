@@ -2,6 +2,8 @@
 
 Architectural review 会被渲染成一个 self-contained HTML file，放在 OS temp directory。Tailwind 和 Mermaid 都来自 CDNs。Mermaid 能稳定处理 graph-shaped diagrams；手写 divs 和 inline SVG 更适合 editorial visuals（mass diagrams、cross-sections）。两者混用，不要所有东西都依赖 Mermaid，否则看起来会很 generic。
 
+HTML report 是 exploration artifact，不是长期真相源。报告中形成的结论要回写到正确文档层级：domain language 进 `CONTEXT.md`，durable architecture decisions 进 `docs/adr/`，implementation-ready refactor contracts 进 `docs/features/<feature>/SPEC.md`，可执行 slices 进 `docs/features/<feature>/issues/`。
+
 ## Scaffold
 
 ```html

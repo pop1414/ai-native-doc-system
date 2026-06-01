@@ -4,6 +4,8 @@
 
 **Integration-style**：通过真实 interfaces 测试，而不是 mock internal parts。
 
+Good tests 验证已经在 PRD / Spec / Issue 中定义或刚刚明确补进 Spec 的 observable behavior。测试可以暴露文档缺口，但不要把未确认的新需求只藏在 test name 或 assertion 中。
+
 ```typescript
 // GOOD: Tests observable behavior
 test("user can checkout with valid cart", async () => {

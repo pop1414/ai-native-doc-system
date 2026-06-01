@@ -68,7 +68,7 @@ Behaviour：
 
 ### 7. Capture the answer
 
-Prototype 完成任务后，唯一值得保留的是问题的答案。如果用户在线，询问它教会了他们什么。如果不在线，在 prototype 旁边留下 `NOTES.md`，让答案可以在 prototype 被删除前补上（或由你在看过 session 后补上）。
+Prototype 完成任务后，唯一值得保留的是问题的答案。如果用户在线，询问它教会了他们什么。然后按主 `SKILL.md` 的规则把答案写回正确层级：PRD、Spec、Plan、Issue、ADR 或 `CONTEXT.md`。如果还不能写入正式文档，才在 prototype 旁边留下 `NOTES.md` placeholder，并明确它必须在 prototype 删除前被吸收；不要让 `NOTES.md` 成为长期真相源。
 
 ## Anti-patterns
 

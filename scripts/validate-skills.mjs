@@ -178,6 +178,10 @@ function validateForbiddenPatterns(activeSkillDirs) {
       message: "GitHub-only issue wording belongs in setup-ai-document-system/issue-tracker-github.md",
       allow: new Set(["skills/setup-ai-document-system/issue-tracker-github.md"]),
     },
+    {
+      pattern: /commit message、ADR、issue/g,
+      message: "prototype outcomes must be routed through PRD/Spec/Plan/Issue/ADR/CONTEXT layers, not generic commit-message notes",
+    },
   ];
 
   for (const skillDir of activeSkillDirs) {
