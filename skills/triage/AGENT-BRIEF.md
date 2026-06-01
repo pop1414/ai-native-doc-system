@@ -1,6 +1,6 @@
 # Writing Agent Briefs
 
-Agent brief 是 issue 移动到 `ready-for-agent` 时发布在 GitHub issue 上的结构化 comment。它是 AFK agent 后续工作的权威 spec。原始 issue body 和讨论是 context；agent brief 是 contract。
+Agent brief 是 issue 移动到 `ready-for-agent` 时写入 configured issue tracker 的结构化 brief。外部 tracker 通常发布为 comment；local markdown tracker 则写入 `docs/features/<feature>/issues/<NN>-slug.md` 的 `## Comments` 或等价 section。它是 AFK agent 后续工作的权威执行 contract。原始 issue body、PRD、Spec 和讨论是 context；agent brief 是当前交付 slice 的 contract。
 
 ## Principles
 
@@ -41,6 +41,7 @@ Agent 需要知道什么时候算完成。每个 agent brief 都必须有具体�
 
 **Category:** bug / enhancement
 **Summary:** one-line description of what needs to happen
+**Parent docs:** PRD / SPEC / issue paths, or None
 
 **Current behavior:**
 Describe what happens now. For bugs, this is the broken behavior.
@@ -59,6 +60,9 @@ Be specific about edge cases and error conditions.
 - [ ] Specific, testable criterion 1
 - [ ] Specific, testable criterion 2
 - [ ] Specific, testable criterion 3
+
+**Verification:**
+Concrete command(s) or manual checks the AFK agent can run. For `ready-for-agent`, avoid placeholders.
 
 **Out of scope:**
 - Thing that should NOT be changed or addressed in this issue

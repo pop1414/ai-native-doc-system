@@ -20,7 +20,16 @@ Triage 期间发布到 issue tracker 的每条 comment 或 issue **必须**以�
 
 ## Repo document context
 
-开始前，如果存在，读取 `AGENTS.md`、`docs/agents/document-system.md`、`docs/agents/issue-tracker.md`、`docs/agents/triage-labels.md`、`docs/agents/domain.md`、`CONTEXT.md`、相关 `docs/adr/` 和当前 issue 对应的 `docs/features/<feature>/...`。如果缺少 issue tracker 或 triage label 配置，先运行 `/setup-ai-document-system`。
+开始前，如果存在，读取 `AGENTS.md`、`docs/agents/document-system.md`、`docs/agents/issue-tracker.md`、`docs/agents/triage-labels.md`、`docs/agents/domain.md`、`CONTEXT.md`、相关 `docs/adr/` 和当前 issue 对应的 `docs/features/<feature>/...`。Issue tracker 可能是 GitHub、GitLab、local markdown 或用户定义的系统；所有读写都遵守 `docs/agents/issue-tracker.md`。如果缺少 issue tracker 或 triage label 配置，先运行 `/setup-ai-document-system`。
+
+## Document workflow boundaries
+
+Triage 不绕过 PRD / Spec / Issue 分层：
+
+- 如果 issue 是模糊产品请求，状态保持 `needs-triage` 或 `needs-info`，并建议用 `/to-prd` 收敛产品范围。
+- 如果 issue 需要实现行为、API、状态或数据契约，但缺少 `SPEC.md`，不要标记 `ready-for-agent`；先建议 `/to-spec`，或创建 HITL issue 要求人类补 Spec。
+- 如果 triage 期间确认了新的行为规则、验收标准或验证命令，把它写入 agent brief / local issue；如果它是 durable contract，还要建议更新 `docs/features/<feature>/SPEC.md`。
+- 如果只是在解释一个既有 issue，不要把临时 triage notes 写进 `CONTEXT.md` 或 ADR。
 
 ## Roles
 
@@ -73,11 +82,11 @@ Maintainer 调用 `/triage`，并用自然语言描述想要什么。解释请�
 4. **Grill（如果需要）.** 如果 issue 需要进一步充实，运行一次 `/grill-with-docs` session。
 
 5. **Apply the outcome:**
-   - `ready-for-agent` — 发布 agent brief comment（[AGENT-BRIEF.md](AGENT-BRIEF.md)）。
+   - `ready-for-agent` — 按 `docs/agents/issue-tracker.md` 发布 agent brief（[AGENT-BRIEF.md](AGENT-BRIEF.md)）。外部 tracker 通常是 comment；local markdown tracker 则追加到 issue 文件的 `## Comments` 或等价 section。
    - `ready-for-human` — 使用与 agent brief 相同的结构，但说明为什么不能委托（judgment calls、external access、design decisions、manual testing）。
    - `needs-info` — 发布 triage notes（见下方 template）。
    - `wontfix`（bug）— 礼貌解释，然后 close。
-   - `wontfix`（enhancement）— 写入 `.out-of-scope/`，从 comment 链接到它，然后 close（[OUT-OF-SCOPE.md](OUT-OF-SCOPE.md)）。
+   - `wontfix`（enhancement）— 写入 `.out-of-scope/`，从 issue tracker note/comment 或 local issue file 链接到它，然后 close（[OUT-OF-SCOPE.md](OUT-OF-SCOPE.md)）。
    - `needs-triage` — 应用 role。如果有部分进展，可选择 comment。
 
 ## Quick state override

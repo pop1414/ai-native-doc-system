@@ -31,4 +31,12 @@ Prototype 是**用来回答一个问题的 throwaway code**。问题决定形状
 
 ## When done
 
-Prototype 里唯一值得保留的是_答案_。把它和所回答的问题一起记录到持久位置（commit message、ADR、issue，或 prototype 旁边的 `NOTES.md`）。如果用户在线，这个记录可以是一段快速对话；如果不在线，留下 placeholder，让他们（或下一轮的你）在删除 prototype 前补上结论。
+Prototype 里唯一值得保留的是_答案_。按信息层级记录它：
+
+- 产品范围、用户故事或 non-goals → 更新 `docs/features/<feature>/PRD.md`，或建议运行 `/to-prd`
+- 行为契约、状态规则、API、数据形状、edge cases 或验证命令 → 更新 `docs/features/<feature>/SPEC.md`，或建议运行 `/to-spec`
+- 交付阶段、依赖顺序或风险 → 更新 `docs/plans/<plan>.md` 或 `docs/features/<feature>/PLAN.md`，或建议运行 `/to-plan`
+- 最小可执行任务或验收步骤 → 更新当前 issue，或建议运行 `/to-issues`
+- Hard-to-reverse technical trade-off → 按 `/grill-with-docs` 的规则提议 ADR
+
+如果还不能写入正式文档，才在 prototype 旁边留下 `NOTES.md` placeholder。不要让 `NOTES.md` 成为长期真相源。

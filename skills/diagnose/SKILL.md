@@ -114,6 +114,8 @@ description: 面向棘手 bug 和性能回退的纪律化 diagnosis loop。Repro
 - [ ] Regression test 通过（或已记录没有 seam）
 - [ ] 所有 `[DEBUG-...]` instrumentation 已删除（grep 前缀）
 - [ ] Throwaway prototypes 已删除，或移到明确标记的 debug 位置
+- [ ] 如果任务来自 `docs/features/<feature>/issues/` 或外部 issue tracker，写回 root cause、repro loop、fix summary 和 verification result
+- [ ] 如果 fix 改变了功能契约、状态规则、API 或验证命令，更新 `docs/features/<feature>/SPEC.md`，或明确建议运行 `/to-spec`
 - [ ] 在 commit / PR message 中说明最终正确的 hypothesis，方便下一个调试者学习
 
 **然后问：什么本可以防止这个 bug？** 如果答案涉及 architecture change（没有好的 test seam、callers 缠绕、隐藏 coupling），带着具体信息交给 `/improve-codebase-architecture` skill。建议应在 fix 落地后提出，而不是之前；现在你掌握的信息比开始时更多。

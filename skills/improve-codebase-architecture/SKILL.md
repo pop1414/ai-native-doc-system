@@ -34,7 +34,7 @@ description: 根据 CONTEXT.md 中的 domain language 和 docs/adr/ 中的 decis
 
 先读取 `AGENTS.md`、`docs/agents/document-system.md`、`docs/agents/domain.md`、项目的 domain glossary、相关 `docs/adr/` 和你将触碰 feature 的 `docs/features/<feature>/...`（如果存在）。使用这些文档区分 domain language、document workflow 和已记录 decisions；如果缺少 repo-local 配置且 review 依赖这些约定，先运行 `/setup-ai-document-system`。
 
-然后使用 Agent tool 和 `subagent_type=Explore` 遍历 codebase。不要死套启发式规则；自然探索并记录你感到 friction 的地方：
+然后使用可用的 code exploration 工具遍历 codebase。若环境支持 subagents，使用 `Explore` 风格的并行探索；否则用本地搜索、调用图、tests 和相关 docs 自行完成。不要死套启发式规则；自然探索并记录你感到 friction 的地方：
 
 - 理解一个概念是否需要在许多小 modules 之间来回跳？
 - 哪些 modules 是 **shallow**，interface 几乎和 implementation 一样复杂？
@@ -79,3 +79,14 @@ Report 最后加一个 **Top recommendation** section：你会先处理哪个 ca
 - **对话中收紧了模糊 term？** 立刻更新 `CONTEXT.md`。
 - **用户用有分量的理由拒绝 candidate？** 提议 ADR，表述为：_"要我把这记录成 ADR，避免未来 architecture reviews 再次建议它吗？"_ 只有当未来 explorer 真的需要这个理由来避免重复建议时才提议；短期理由（“现在不值得”）和显而易见的理由跳过。见 [ADR-FORMAT.md](../grill-with-docs/ADR-FORMAT.md)。
 - **想探索 deepened module 的替代 interfaces？** 见 [INTERFACE-DESIGN.md](INTERFACE-DESIGN.md)。
+
+### 4. Persist outcomes
+
+Architecture review 不直接改 PRD。按结果写入正确层级：
+
+- 新 domain term 或 term 边界 → `CONTEXT.md`
+- Hard-to-reverse architecture decision 或被拒绝的 durable candidate → `docs/adr/`
+- 已选中的 implementation-ready refactor → 更新 `docs/features/<feature>/SPEC.md`，或建议 `/to-spec`
+- 需要拆给 agent 执行的 refactor slices → 更新 `docs/features/<feature>/issues/`，或建议 `/to-issues`
+
+如果只是一次 exploratory review，HTML report 可以留在 temp directory；不要把报告本身当成长期真相源。

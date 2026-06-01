@@ -50,6 +50,7 @@ RIGHT (vertical):
 
 写任何代码之前：
 
+- [ ] 把每个 planned behavior 映射到 PRD / SPEC / Issue 中的 acceptance criteria；如果不存在或冲突，先更新 Spec 或向用户指出 gap
 - [ ] 与用户确认需要哪些 interface changes
 - [ ] 与用户确认要测试哪些 behaviors（排序优先级）
 - [ ] 识别 [deep modules](deep-modules.md) 的机会（小 interface，深 implementation）
@@ -60,6 +61,8 @@ RIGHT (vertical):
 问：“public interface 应该长什么样？哪些 behaviors 最值得测试？”
 
 **你无法测试所有东西。** 与用户确认最重要的 behaviors。把测试精力放在 critical paths 和复杂逻辑上，而不是每一个边缘情况。
+
+不要通过测试发明新产品范围。测试暴露出 PRD / Spec 缺口时，把缺口写回 `docs/features/<feature>/SPEC.md` 或标为 Open Question；不要把未确认范围藏在 test name 里。
 
 ### 2. Tracer Bullet
 
@@ -99,6 +102,10 @@ GREEN: Minimal code to pass → passes
 - [ ] 每个 refactor step 后都运行 tests
 
 **RED 状态永远不要 refactor。** 先到 GREEN。
+
+### 5. Sync docs
+
+如果 TDD loop 产生了新的 canonical verification command、重要 edge case 或行为契约，更新当前 Issue 的 Verification section；如果该行为应长期约束实现，更新 `docs/features/<feature>/SPEC.md`。Refactor-only decisions 不进入 PRD；只有 hard-to-reverse technical trade-off 才建议 ADR。
 
 ## Checklist Per Cycle
 

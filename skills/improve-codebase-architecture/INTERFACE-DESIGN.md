@@ -16,11 +16,11 @@
 
 把它展示给用户，然后立即进入 Step 2。用户阅读和思考时，sub-agents 并行工作。
 
-### 2. Spawn sub-agents
+### 2. Generate alternatives
 
-使用 Agent tool 并行生成 3+ 个 sub-agents。每个都必须为 deepened module 产出一个**根本不同**的 interface。
+如果环境支持 subagents，使用可用的 subagent 工具并行生成 3+ 个 sub-agents。否则自己生成 3+ 个互相独立的 candidate designs，并明确标注每个 design 的优化目标。每个 candidate 都必须为 deepened module 产出一个**根本不同**的 interface。
 
-给每个 sub-agent 单独的 technical brief（file paths、coupling details、[DEEPENING.md](DEEPENING.md) 中的 dependency category、seam 后面是什么）。brief 独立于 Step 1 中面向用户的问题空间说明。给每个 agent 不同的 design constraint：
+给每个 sub-agent 或 candidate design 单独的 technical brief（file paths、coupling details、[DEEPENING.md](DEEPENING.md) 中的 dependency category、seam 后面是什么）。brief 独立于 Step 1 中面向用户的问题空间说明。给每个 agent / candidate 不同的 design constraint：
 
 - Agent 1: "Minimize the interface — aim for 1–3 entry points max. Maximise leverage per entry point."
 - Agent 2: "Maximise flexibility — support many use cases and extension."
