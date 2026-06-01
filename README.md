@@ -91,6 +91,14 @@ skills/to-issues
 
 然后在目标仓库中运行 `setup-ai-document-system`，生成该仓库自己的 `AGENTS.md` 和 `docs/agents/*.md` 配置。
 
+## 验证
+
+修改 skill、manifest 或 README 后，运行：
+
+```bash
+node scripts/validate-skills.mjs
+```
+
 ## 授权与来源
 
 本项目使用 MIT License。部分 skills 基于 `vinvcn/mattpocock-skills-zh-CN` 修改；该项目基于 Matt Pocock 的 MIT 授权项目 `mattpocock/skills`。来源、改动说明和署名信息见 `THIRD_PARTY_NOTICES.md`。

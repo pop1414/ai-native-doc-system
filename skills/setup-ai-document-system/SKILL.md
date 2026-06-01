@@ -37,7 +37,7 @@ disable-model-invocation: true
 
 **Section A — Issue tracker.**
 
-> Explainer: “issue tracker” 是这个 repo 存放执行任务的地方。`to-issues`、`triage`、`to-prd`、`to-plan`、`to-spec` 等 skills 会从中读取并写入；它们需要知道是调用 `gh issue create`、在 `docs/features/<feature>/issues/` 下写 markdown 文件，还是遵循你描述的其他工作流。请选择你实际用来跟踪这个 repo 工作的位置。
+> Explainer: “issue tracker” 是这个 repo 存放执行任务的地方。`to-issues`、`triage`、`to-prd`、`to-plan`、`to-spec` 等 skills 会从中读取并写入；它们需要知道是调用外部 issue tracker CLI、在 `docs/features/<feature>/issues/` 下写 markdown 文件，还是遵循你描述的其他工作流。请选择你实际用来跟踪这个 repo 工作的位置。
 
 默认姿态：这些 skills 是为 GitHub 设计的。如果 `git remote` 指向 GitHub，就推荐 GitHub。如果 `git remote` 指向 GitLab（`gitlab.com` 或 self-hosted host），就推荐 GitLab。否则（或用户偏好），提供：
 
