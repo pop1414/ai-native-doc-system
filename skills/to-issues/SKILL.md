@@ -196,13 +196,13 @@ BMad Control Mode 中，只有 `review follow-up` 或 `documentation fix` 等可
 > Parent Spec: docs/features/<feature>/SPEC.md
 > Execution Mode: BMad Story Cycle
 > Issue Kind: blocker | HITL decision | cross-story risk | tech debt | review follow-up | documentation fix
-> Status: ready-for-human | needs-info | needs-triage
+> Status: ready-for-human | needs-info | needs-triage | ready-for-agent*
 > Source Artifact: <BMad story path, readiness report, review output, or None>
 > Related BMad Stories: <story keys or None>
 > Blocks BMad Stories: <story keys or None>
 > Resolution Target: PRD | SPEC | ADR | README | BMad Story | None
 
-`ready-for-agent` is allowed only for independent `documentation fix` or `review follow-up` issues that do not change an unresolved contract.
+`ready-for-agent*` is allowed only for independent `documentation fix` or `review follow-up` issues that do not change an unresolved contract.
 
 ## Background
 

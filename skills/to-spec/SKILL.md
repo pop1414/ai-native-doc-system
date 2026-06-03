@@ -40,7 +40,8 @@ description: Converts a feature PRD, plan, BMad architecture/epics/stories outpu
 
 6. **Finish with next step**
    - If sequencing is still unclear or the work spans phases/features, suggest `/to-plan`
-   - If the Spec is implementation-ready, suggest `/to-issues`
+   - If the Spec is implementation-ready and AI-native issues own execution, suggest `/to-issues`
+   - If BMad story cycle owns execution, suggest `bmad-sprint-planning`; use `/to-issues` only for blocker, HITL, risk, debt, review follow-up, or documentation-fix control issues
    - If terminology is unresolved, suggest `/grill-with-docs`
    - If a durable technical trade-off appears, suggest an ADR
 

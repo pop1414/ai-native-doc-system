@@ -126,7 +126,7 @@ Maintainer 调用 `/triage`，并用自然语言描述想要什么。解释请�
 如果 maintainer 说 “move #42 to ready-for-agent”，先检查它是否是 BMad Control Issue。
 
 - 普通 issue：相信 maintainer 并直接应用 role。确认你即将做什么（role changes、comment、close），然后执行。跳过 grilling。如果在没有 grilling session 的情况下移动到 `ready-for-agent`，询问他们是否想写 agent brief。
-- BMad Control Issue：如果 `Issue Kind` 是 `blocker`、`HITL decision`、`cross-story risk`，或缺少 `Resolution Target` / `Source Artifact`，先指出这会绕过 BMad story-cycle 控制面板边界，并要求 maintainer 明确确认。只有他们确认后才 override。
+- BMad Control Issue：如果 `Issue Kind` 是 `blocker`、`HITL decision`、`cross-story risk`，或缺少 `Resolution Target` / `Source Artifact`，先指出这会绕过 BMad story-cycle 控制面板边界，并要求 maintainer 明确确认例外条件：问题已裁决、剩余工作可独立机械修复、不改变未决契约、不会复制当前 story work。只有这些条件成立且 maintainer 确认后才 override；否则保持 `ready-for-human`、`needs-info` 或 `needs-triage`。
 
 ## Needs-info template
 

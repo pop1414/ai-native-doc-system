@@ -40,7 +40,8 @@ description: Converts a feature PRD, spec, BMad epics/stories, release goal, or 
 
 6. **Finish with next step**
    - If behavior or API is not specified, suggest `/to-spec`
-   - If the Spec is ready, suggest `/to-issues`
+   - If the Spec is ready and AI-native issues own execution, suggest `/to-issues`
+   - If BMad story cycle owns execution, suggest final docs lock / readiness resolution, then `bmad-sprint-planning`; use `/to-issues` only for control-panel issues
    - If terminology or durable decisions are unresolved, suggest `/grill-with-docs`
 
 ## Required Plan Shape
