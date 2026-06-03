@@ -32,5 +32,5 @@ AGENTS.md
 - `to-spec` records behavior, API, state, data shape, error handling, and executable verification commands.
 - `to-issues` should prefer `SPEC.md` as source material. If no Spec exists, create a Spec first or create only a HITL issue to write the Spec.
 - `grill-with-docs` updates `CONTEXT.md` and ADRs only when terminology or durable decisions actually crystallize.
-- New markdown docs must use the paths and templates in `docs/AI_DOCUMENT_SYSTEM.md`.
+- New markdown docs must use the paths and responsibility boundaries in `docs/AI_DOCUMENT_SYSTEM.md`; concrete output shape is owned by the corresponding producer skill.
 
