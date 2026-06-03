@@ -1,6 +1,6 @@
 ---
 name: to-issues
-description: 将正式文档或 BMad 执行发现转成本地 issues。Use when user wants to convert a spec or plan into implementation issues, or create BMad control-panel issues for blockers, HITL decisions, cross-story risks, tech debt, or review follow-ups.
+description: 将正式文档或 BMad 执行发现转成本地 issues。Use when user wants to convert a spec or plan into implementation issues, or create BMad control-panel issues for blockers, HITL decisions, cross-story risks, tech debt, review follow-ups, or documentation fixes.
 ---
 
 # To Issues
@@ -38,7 +38,7 @@ BMad Control Mode 的硬约束：
 
 优先读取：
 
-1. `AGENTS.md`
+1. repo 中实际存在的 agent adapter，例如 `AGENTS.md`、`CLAUDE.md`、`.cursor/rules/` 或 `.github/copilot-instructions.md`
 2. `docs/agents/document-system.md`
 3. `docs/agents/issue-tracker.md`
 4. `docs/agents/triage-labels.md`
@@ -50,8 +50,8 @@ BMad Control Mode 的硬约束：
 
 BMad Control Mode 还要读取相关材料：
 
-- `docs/agents/bmad-integration.md`
-- `docs/agents/level3-bmad-workflow.md`
+- `docs/BMAD_INTEGRATION.md`
+- `docs/LEVEL3_BMAD_WORKFLOW.md`
 - `_bmad-output/implementation-artifacts/sprint-status.yaml`（如果存在）
 - 相关 BMad story file、readiness report、code review 或 retrospective 输出
 
@@ -87,16 +87,16 @@ Vertical slice rules:
 
 从 BMad 执行材料中提取控制面板 issues。不要拆 implementation queue；BMad story files 和 `sprint-status.yaml` 已经承担这个职责。
 
-只创建这些 Issue Kind：
+只创建这些 Issue Kind。写入 issue 时使用表格中的 canonical string：
 
 | Issue Kind | 适合场景 | 通常状态 |
 | --- | --- | --- |
-| `Blocker` | 不解决会阻塞一个或多个 BMad stories | `ready-for-human` 或 `needs-info` |
-| `HITL Decision` | 必须由人类裁决的产品、技术、设计或合规问题 | `ready-for-human` |
-| `Cross-story Risk` | 影响多个 stories 的一致性、架构、测试或交付风险 | `needs-triage` 或 `ready-for-human` |
-| `Tech Debt` | 当前 story 可完成，但留下跨模块或长期维护问题 | `needs-triage` |
-| `Review Follow-up` | code review 发现的问题超出当前 story 修复范围 | `needs-triage` 或 `ready-for-agent` |
-| `Documentation Fix` | PRD / SPEC / ADR / README 与实现或 BMad 输出不一致 | `ready-for-agent` 或 `ready-for-human` |
+| `blocker` | 不解决会阻塞一个或多个 BMad stories | `ready-for-human` 或 `needs-info` |
+| `HITL decision` | 必须由人类裁决的产品、技术、设计或合规问题 | `ready-for-human` |
+| `cross-story risk` | 影响多个 stories 的一致性、架构、测试或交付风险 | `needs-triage` 或 `ready-for-human` |
+| `tech debt` | 当前 story 可完成，但留下跨模块或长期维护问题 | `needs-triage` |
+| `review follow-up` | code review 发现的问题超出当前 story 修复范围 | `needs-triage` 或 `ready-for-agent` |
+| `documentation fix` | PRD / SPEC / ADR / README 与实现或 BMad 输出不一致 | `ready-for-agent` 或 `ready-for-human` |
 
 判断放 story 还是 issue：
 
@@ -130,7 +130,7 @@ Vertical slice rules:
 - Automated Checks 中有可直接执行的具体命令
 - 没有待确认的产品、技术或设计问题
 
-BMad Control Mode 中，只有 `Review Follow-up` 或 `Documentation Fix` 等可以独立实现且不改变未裁决契约的 issue，才可标记 `ready-for-agent`。其他控制面板 issues 通常应使用 `ready-for-human`、`needs-info` 或 `needs-triage`。
+BMad Control Mode 中，只有 `review follow-up` 或 `documentation fix` 等可以独立实现且不改变未裁决契约的 issue，才可标记 `ready-for-agent`。其他控制面板 issues 通常应使用 `ready-for-human`、`needs-info` 或 `needs-triage`。
 
 按 dependency order 发布 issues（blockers first），这样可以在 "Blocked By" 字段引用真实 issue identifiers。
 
@@ -195,14 +195,14 @@ BMad Control Mode 中，只有 `Review Follow-up` 或 `Documentation Fix` 等可
 
 > Parent Spec: docs/features/<feature>/SPEC.md
 > Execution Mode: BMad Story Cycle
-> Issue Kind: Blocker | HITL Decision | Cross-story Risk | Tech Debt | Review Follow-up | Documentation Fix
+> Issue Kind: blocker | HITL decision | cross-story risk | tech debt | review follow-up | documentation fix
 > Status: ready-for-human | needs-info | needs-triage
 > Source Artifact: <BMad story path, readiness report, review output, or None>
 > Related BMad Stories: <story keys or None>
 > Blocks BMad Stories: <story keys or None>
 > Resolution Target: PRD | SPEC | ADR | README | BMad Story | None
 
-`ready-for-agent` is allowed only for independent `Documentation Fix` or `Review Follow-up` issues that do not change an unresolved contract.
+`ready-for-agent` is allowed only for independent `documentation fix` or `review follow-up` issues that do not change an unresolved contract.
 
 ## Background
 
