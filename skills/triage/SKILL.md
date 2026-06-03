@@ -1,6 +1,6 @@
 ---
 name: triage
-description: Triage issues through a state machine driven by triage roles. Use when user wants to create an issue, triage issues, review incoming bugs or feature requests, prepare issues for an AFK agent, or manage issue workflow.
+description: Triage issues through a state machine driven by triage roles, including BMad story-cycle control issues. Use when user wants to create an issue, triage issues, review incoming bugs or feature requests, prepare issues for an AFK agent, manage issue workflow, or classify BMad blockers, HITL decisions, cross-story risks, tech debt, review follow-ups, and documentation fixes.
 ---
 
 # Triage
@@ -20,7 +20,14 @@ Triage 期间发布到 issue tracker 的每条 comment 或 issue **必须**以�
 
 ## Repo document context
 
-开始前，如果存在，读取 `AGENTS.md`、`docs/agents/document-system.md`、`docs/agents/issue-tracker.md`、`docs/agents/triage-labels.md`、`docs/agents/domain.md`、`CONTEXT.md`、相关 `docs/adr/` 和当前 issue 对应的 `docs/features/<feature>/...`。Issue tracker 可能是 GitHub、GitLab、local markdown 或用户定义的系统；所有读写都遵守 `docs/agents/issue-tracker.md`。如果缺少 issue tracker 或 triage label 配置，先运行 `/setup-ai-document-system`。
+开始前，如果存在，读取 repo 中实际存在的 agent adapter（例如 `AGENTS.md`、`CLAUDE.md`、`.cursor/rules/` 或 `.github/copilot-instructions.md`）、`docs/agents/document-system.md`、`docs/agents/issue-tracker.md`、`docs/agents/triage-labels.md`、`docs/agents/domain.md`、`CONTEXT.md`、相关 `docs/adr/` 和当前 issue 对应的 `docs/features/<feature>/...`。Issue tracker 可能是 GitHub、GitLab、local markdown 或用户定义的系统；所有读写都遵守 `docs/agents/issue-tracker.md`。如果缺少 issue tracker 或 triage label 配置，先运行 `/setup-ai-document-system`。
+
+如果 issue 或当前 feature 启用了 BMad story cycle，还要读取：
+
+- `docs/BMAD_INTEGRATION.md`
+- `docs/LEVEL3_BMAD_WORKFLOW.md`
+- `_bmad-output/implementation-artifacts/sprint-status.yaml`（如果存在）
+- 相关 BMad story file、readiness report、code review 或 retrospective 输出（如果 issue 指向它们）
 
 ## Document workflow boundaries
 
@@ -30,6 +37,27 @@ Triage 不绕过 PRD / Spec / Issue 分层：
 - 如果 issue 需要实现行为、API、状态或数据契约，但缺少 `SPEC.md`，不要标记 `ready-for-agent`；先建议 `/to-spec`，或创建 HITL issue 要求人类补 Spec。
 - 如果 triage 期间确认了新的行为规则、验收标准或验证命令，把它写入 agent brief / local issue；如果它是 durable contract，还要建议更新 `docs/features/<feature>/SPEC.md`。
 - 如果只是在解释一个既有 issue，不要把临时 triage notes 写进 `CONTEXT.md` 或 ADR。
+
+## BMad story-cycle boundaries
+
+如果 issue 包含 `Execution Mode: BMad Story Cycle`，或 issue body / comments 表明它来自 BMad story、readiness、review、retro 或 `_bmad-output/implementation-artifacts/`，先按 BMad 控制面板处理。
+
+BMad story cycle 中，local issues 不是主执行队列；`sprint-status.yaml` 和 story files 才是执行编排层。Triage 的目标是判断这个 issue 是否应该作为控制面板项存在，以及它需要哪种人类或文档处理。
+
+识别这些 canonical `Issue Kind`：
+
+| Issue Kind | Triage guidance |
+| --- | --- |
+| `blocker` | 通常是 `ready-for-human` 或 `needs-info`。不应标记 `ready-for-agent`，除非 blocker 已被人类裁决且只剩独立机械修复。 |
+| `HITL decision` | 通常是 `ready-for-human`。需要人类产品、技术、设计、合规或优先级裁决。 |
+| `cross-story risk` | 通常是 `needs-triage` 或 `ready-for-human`。先确认影响哪些 stories，以及是否需要更新 `SPEC.md`、ADR 或 sprint plan。 |
+| `tech debt` | 通常是 `needs-triage`。只有范围清晰、验证明确、不会打断 story cycle 时才可能成为 `ready-for-agent`。 |
+| `review follow-up` | 可为 `needs-triage` 或 `ready-for-agent`。只有脱离当前 story、可独立实现、且不改变未裁决契约时才标记 `ready-for-agent`。 |
+| `documentation fix` | 可为 `ready-for-agent` 或 `ready-for-human`。如果只是回写 PRD / SPEC / ADR / README 且不需要裁决，可交给 agent；如果需要裁决，交给 human。 |
+
+如果 BMad control issue 缺少 `Issue Kind`、`Source Artifact`、`Related BMad Stories` 或 `Resolution Target`，先补 triage notes 或建议用 `/to-issues` 规范化；不要直接推进 `ready-for-agent`。
+
+如果 issue 只是当前 BMad story 内可直接完成的任务，建议把它移回 story tasks / follow-up，并避免让 local issue 和 BMad story 同时定义同一段实现工作。
 
 ## Roles
 
@@ -51,6 +79,8 @@ Triage 不绕过 PRD / Spec / Issue 分层：
 这些是 canonical role names；issue tracker 中实际使用的 label strings 可能不同。映射应该已经提供给你；如果没有，运行 `/setup-ai-document-system`。
 
 State transitions：未标记的 issue 通常先进入 `needs-triage`；之后移动到 `needs-info`、`ready-for-agent`、`ready-for-human` 或 `wontfix`。`needs-info` 在 reporter 回复后回到 `needs-triage`。Maintainer 可以随时 override；对看起来异常的 transitions 标记并在继续前询问。
+
+BMad Control Issue 的 state transition 还要遵守 BMad story-cycle boundaries。特别是 `blocker`、`HITL decision` 和未明确 `Resolution Target` 的 `cross-story risk` 默认不能进入 `ready-for-agent`。
 
 ## Invocation
 
@@ -77,11 +107,13 @@ Maintainer 调用 `/triage`，并用自然语言描述想要什么。解释请�
 
 2. **Recommend.** 告诉 maintainer 你的 category 和 state 推荐及理由，并给出与 issue 相关的简短 codebase summary。等待指示。
 
-3. **Reproduce（仅 bugs）.** 在任何 grilling 前尝试复现：读取 reporter 的步骤，追踪相关代码，运行 tests 或 commands。报告发生了什么：成功复现及 code path、复现失败，或细节不足（强烈的 `needs-info` 信号）。已确认复现会让 agent brief 更有力。
+3. **Classify BMad control issue（如果适用）.** 如果 issue 是 BMad control issue，先确认 `Execution Mode`、`Issue Kind`、`Source Artifact`、`Related BMad Stories`、`Blocks BMad Stories` 和 `Resolution Target`。推荐 state 时明确说明它为什么属于控制面板，而不是当前 story task。
 
-4. **Grill（如果需要）.** 如果 issue 需要进一步充实，运行一次 `/grill-with-docs` session。
+4. **Reproduce（仅 bugs）.** 在任何 grilling 前尝试复现：读取 reporter 的步骤，追踪相关代码，运行 tests 或 commands。报告发生了什么：成功复现及 code path、复现失败，或细节不足（强烈的 `needs-info` 信号）。已确认复现会让 agent brief 更有力。
 
-5. **Apply the outcome:**
+5. **Grill（如果需要）.** 如果 issue 需要进一步充实，运行一次 `/grill-with-docs` session。
+
+6. **Apply the outcome:**
    - `ready-for-agent` — 按 `docs/agents/issue-tracker.md` 发布 agent brief（[AGENT-BRIEF.md](AGENT-BRIEF.md)）。外部 tracker 通常是 comment；local markdown tracker 则追加到 issue 文件的 `## Comments` 或等价 section。
    - `ready-for-human` — 使用与 agent brief 相同的结构，但说明为什么不能委托（judgment calls、external access、design decisions、manual testing）。
    - `needs-info` — 发布 triage notes（见下方 template）。
@@ -91,7 +123,10 @@ Maintainer 调用 `/triage`，并用自然语言描述想要什么。解释请�
 
 ## Quick state override
 
-如果 maintainer 说 “move #42 to ready-for-agent”，相信他们并直接应用 role。确认你即将做什么（role changes、comment、close），然后执行。跳过 grilling。如果在没有 grilling session 的情况下移动到 `ready-for-agent`，询问他们是否想写 agent brief。
+如果 maintainer 说 “move #42 to ready-for-agent”，先检查它是否是 BMad Control Issue。
+
+- 普通 issue：相信 maintainer 并直接应用 role。确认你即将做什么（role changes、comment、close），然后执行。跳过 grilling。如果在没有 grilling session 的情况下移动到 `ready-for-agent`，询问他们是否想写 agent brief。
+- BMad Control Issue：如果 `Issue Kind` 是 `blocker`、`HITL decision`、`cross-story risk`，或缺少 `Resolution Target` / `Source Artifact`，先指出这会绕过 BMad story-cycle 控制面板边界，并要求 maintainer 明确确认。只有他们确认后才 override。
 
 ## Needs-info template
 
