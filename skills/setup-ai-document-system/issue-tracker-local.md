@@ -17,6 +17,15 @@
 
 在 `docs/features/<feature-slug>/issues/` 下创建新 issue 文件（必要时创建目录）。
 
+如果当前 feature 启用了 BMad story cycle，不要为每个 BMad story 创建重复 issue。此时 `_bmad-output/implementation-artifacts/sprint-status.yaml` 和 story files 是执行队列；这里只创建控制面板项：
+
+- blocker（阻塞项）
+- HITL decision（人工裁决项）
+- cross-story risk（跨 Story 风险）
+- tech debt（技术债）
+- review follow-up（评审跟进项）
+- documentation fix（文档修正项）
+
 ## When a skill says "create a PRD, Plan, or Spec"
 
 - PRD 写入 `docs/features/<feature-slug>/PRD.md`

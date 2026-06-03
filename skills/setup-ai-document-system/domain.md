@@ -4,8 +4,10 @@ Engineering skills 探索 codebase 时，应如何消费这个 repo 的 domain d
 
 ## Before exploring, read these
 
-- repo 根目录的 **`AGENTS.md`**，了解文档加载顺序、工具限制和验证命令
+- repo 中实际存在的 agent adapter 文件，例如 **`AGENTS.md`**、**`CLAUDE.md`**、`.cursor/rules/` 或 `.github/copilot-instructions.md`，了解工具限制和验证命令
+- **`docs/agents/document-system.md`**、**`docs/agents/domain.md`**、**`docs/agents/issue-tracker.md`** 和 **`docs/agents/triage-labels.md`**，了解本 repo 的 skill 配置
 - **`docs/AI_DOCUMENT_SYSTEM.md`**，了解项目采用的 AI-native 文档结构
+- 如果启用了 BMad Level 3，读取 **`docs/BMAD_INTEGRATION.md`** 和 **`docs/LEVEL3_BMAD_WORKFLOW.md`**
 - repo 根目录的 **`CONTEXT.md`**，或
 - repo 根目录的 **`CONTEXT-MAP.md`**（如果存在）— 它指向每个 context 的一个 `CONTEXT.md`。读取与当前话题相关的每个文件。
 - **`docs/adr/`** — 读取与你即将处理区域相关的 ADRs。在 multi-context repos 中，也检查 `src/<context>/docs/adr/` 中的 context-scoped decisions。
@@ -19,10 +21,17 @@ Single-context repo（大多数 repos）：
 
 ```
 /
-├── AGENTS.md
+├── AGENTS.md or another agent adapter (optional)
 ├── CONTEXT.md
 ├── docs/
 │   ├── AI_DOCUMENT_SYSTEM.md
+│   ├── agents/
+│   │   ├── document-system.md
+│   │   ├── domain.md
+│   │   ├── issue-tracker.md
+│   │   └── triage-labels.md
+│   ├── BMAD_INTEGRATION.md             ← optional BMad Level 3 extension
+│   ├── LEVEL3_BMAD_WORKFLOW.md         ← optional BMad Level 3 extension
 │   ├── adr/
 │   │   ├── 0001-event-sourced-orders.md
 │   │   └── 0002-postgres-for-write-model.md
