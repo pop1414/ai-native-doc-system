@@ -1,6 +1,6 @@
 ---
 name: diagnose
-description: 面向棘手 bug 和性能回退的纪律化 diagnosis loop。Reproduce → minimise → hypothesise → instrument → fix → regression-test. Use when user says "diagnose this" / "debug this", reports a bug, says something is broken/throwing/failing, or describes a performance regression.
+description: 面向棘手 bug、性能回退和 BMad story execution failures 的纪律化 diagnosis loop。Reproduce → minimise → hypothesise → instrument → fix → regression-test. Use when user says "diagnose this" / "debug this", reports a bug, says something is broken/throwing/failing, describes a performance regression, or needs to diagnose a failure found during BMad dev-story or review.
 ---
 
 # Diagnose
@@ -9,7 +9,9 @@ description: 面向棘手 bug 和性能回退的纪律化 diagnosis loop。Repro
 
 ## Repo document context
 
-开始前，如果存在，读取 `AGENTS.md`、`docs/agents/document-system.md`、`docs/agents/domain.md`、`docs/agents/issue-tracker.md` 和当前 bug 相关的 `CONTEXT.md` / `docs/adr/` / `docs/features/<feature>/...`。使用这些文件理解 domain language、既有决策和可执行验证约定；如果缺少 repo-local 配置且任务依赖 issue tracker、triage labels 或文档链，先运行 `/setup-ai-document-system`。
+开始前，如果存在，读取 repo 中实际存在的 agent adapter（例如 `AGENTS.md`、`CLAUDE.md`、`.cursor/rules/` 或 `.github/copilot-instructions.md`）、`docs/agents/document-system.md`、`docs/agents/domain.md`、`docs/agents/issue-tracker.md` 和当前 bug 相关的 `CONTEXT.md` / `docs/adr/` / `docs/features/<feature>/...`。使用这些文件理解 domain language、既有决策和可执行验证约定；如果缺少 repo-local 配置且任务依赖 issue tracker、triage labels 或文档链，先运行 `/setup-ai-document-system`。
+
+如果 bug 来自 BMad story、readiness、review 或 `_bmad-output/implementation-artifacts/`，还要读取 `docs/BMAD_INTEGRATION.md`、`docs/LEVEL3_BMAD_WORKFLOW.md`、`_bmad-output/implementation-artifacts/sprint-status.yaml` 和相关 BMad story / review artifact。以 `docs/` 为长期真相源；BMad artifact 是执行上下文和证据来源。
 
 ## Phase 1 — Build a feedback loop
 
@@ -115,6 +117,8 @@ description: 面向棘手 bug 和性能回退的纪律化 diagnosis loop。Repro
 - [ ] 所有 `[DEBUG-...]` instrumentation 已删除（grep 前缀）
 - [ ] Throwaway prototypes 已删除，或移到明确标记的 debug 位置
 - [ ] 如果任务来自 `docs/features/<feature>/issues/` 或外部 issue tracker，写回 root cause、repro loop、fix summary 和 verification result
+- [ ] 如果任务来自 BMad story cycle，写回当前 story 的 root cause、repro loop、fix summary、verification result 和剩余 follow-up
+- [ ] 只有跨 story、需要人类裁决、改变长期契约或脱离当前 story 的事项，才创建 local control issue
 - [ ] 如果 fix 改变了功能契约、状态规则、API 或验证命令，更新 `docs/features/<feature>/SPEC.md`，或明确建议运行 `/to-spec`
 - [ ] 在 commit / PR message 中说明最终正确的 hypothesis，方便下一个调试者学习
 

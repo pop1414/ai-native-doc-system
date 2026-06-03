@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: 使用 red-green-refactor loop 做 test-driven development。Use when user wants to build features or fix bugs using TDD, mentions "red-green-refactor", wants integration tests, or asks for test-first development.
+description: 使用 red-green-refactor loop 做 test-driven development。Use when user wants to build features or fix bugs using TDD, mentions "red-green-refactor", wants integration tests, asks for test-first development, or implements a BMad story with test-first discipline.
 ---
 
 # Test-Driven Development
@@ -17,7 +17,9 @@ description: 使用 red-green-refactor loop 做 test-driven development。Use wh
 
 ## Repo document context
 
-开始前，如果存在，读取 `AGENTS.md`、`docs/agents/document-system.md`、`docs/agents/domain.md`、`CONTEXT.md`、相关 `docs/adr/` 和当前 feature 的 `docs/features/<feature>/PRD.md` / `PLAN.md` / `SPEC.md` / `issues/`。测试计划必须使用项目 domain language，并把 Spec 或 Issue 中的 Verification Commands 当作主要反馈环。
+开始前，如果存在，读取 repo 中实际存在的 agent adapter（例如 `AGENTS.md`、`CLAUDE.md`、`.cursor/rules/` 或 `.github/copilot-instructions.md`）、`docs/agents/document-system.md`、`docs/agents/domain.md`、`CONTEXT.md`、相关 `docs/adr/` 和当前 feature 的 `docs/features/<feature>/PRD.md` / `PLAN.md` / `SPEC.md` / `issues/`。测试计划必须使用项目 domain language，并把 Spec 或 Issue 中的 Verification Commands 当作主要反馈环。
+
+如果任务来自 BMad story cycle，还要读取 `docs/BMAD_INTEGRATION.md`、`docs/LEVEL3_BMAD_WORKFLOW.md`、`_bmad-output/implementation-artifacts/sprint-status.yaml` 和当前 BMad story file。以 story acceptance criteria、tasks/subtasks 和 `SPEC.md` 的验证命令作为 TDD 输入。
 
 ## Anti-Pattern: Horizontal Slices
 
@@ -51,6 +53,7 @@ RIGHT (vertical):
 写任何代码之前：
 
 - [ ] 把每个 planned behavior 映射到 PRD / SPEC / Issue 中的 acceptance criteria；如果不存在或冲突，先更新 Spec 或向用户指出 gap
+- [ ] 如果来自 BMad story，把 planned behavior 映射到 BMad story acceptance criteria 和 `SPEC.md`；如果 story 与 `SPEC.md` 冲突，先停止并要求更新正式文档或 story
 - [ ] 与用户确认需要哪些 interface changes
 - [ ] 与用户确认要测试哪些 behaviors（排序优先级）
 - [ ] 识别 [deep modules](deep-modules.md) 的机会（小 interface，深 implementation）
@@ -106,6 +109,8 @@ GREEN: Minimal code to pass → passes
 ### 5. Sync docs
 
 如果 TDD loop 产生了新的 canonical verification command、重要 edge case 或行为契约，更新当前 Issue 的 Verification section；如果该行为应长期约束实现，更新 `docs/features/<feature>/SPEC.md`。Refactor-only decisions 不进入 PRD；只有 hard-to-reverse technical trade-off 才建议 ADR。
+
+如果任务来自 BMad story cycle，同时把实现摘要、测试结果和未完成 follow-up 写回当前 BMad story 的 dev record / follow-up 区域。只有跨 story、需要人类裁决、改变长期契约或脱离当前 story 的事项，才创建 local control issue。
 
 ## Checklist Per Cycle
 

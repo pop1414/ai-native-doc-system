@@ -1,6 +1,6 @@
 ---
 name: to-plan
-description: Converts a feature PRD, spec, release goal, or conversation context into an execution plan at `docs/plans/<plan>.md` or `docs/features/<feature>/PLAN.md`. Use when user wants to create a plan, phase work, coordinate multiple features/specs/issues, define milestones, or decide delivery order before `to-spec` or `to-issues`.
+description: Converts a feature PRD, spec, BMad epics/stories, release goal, or conversation context into an execution plan at `docs/plans/<plan>.md` or `docs/features/<feature>/PLAN.md`. Use when user wants to create a plan, phase work, coordinate multiple features/specs/issues, promote BMad sequencing into the formal AI-native document system, define milestones, or decide delivery order before `to-spec` or `to-issues`.
 ---
 
 # To Plan
@@ -10,14 +10,16 @@ description: Converts a feature PRD, spec, release goal, or conversation context
 ## Workflow
 
 1. **Load repo workflow**
-   - Read `AGENTS.md`
+   - Read the repo's actual agent adapter if present, such as `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/`, or `.github/copilot-instructions.md`
    - Read `docs/agents/document-system.md` and `docs/agents/domain.md` if they exist
    - Read `CONTEXT.md` and relevant `docs/adr/`
+   - If BMad is involved, read `docs/BMAD_INTEGRATION.md` and `docs/LEVEL3_BMAD_WORKFLOW.md`
 
 2. **Find source material**
    - Prefer `docs/features/<feature>/PRD.md`
    - Also read `docs/features/<feature>/SPEC.md` if it exists
    - For release or cross-feature work, read relevant files under `docs/features/`
+   - If BMad was used, read relevant epics/stories, sprint planning, readiness, or architecture output as sequencing source material
    - If source material is only conversation context, mark assumptions explicitly
 
 3. **Choose plan location**
@@ -29,6 +31,8 @@ description: Converts a feature PRD, spec, release goal, or conversation context
    - Define phases, goals, deliverables, acceptance standards, dependencies, risks, and document sync points
    - Keep phases outcome-oriented, not layer-by-layer implementation
    - Reference PRD/Spec/ADR paths explicitly
+   - If BMad story cycle will own execution, do not duplicate every story as issue-level plan work; record only phase sequencing, sync points, readiness gates, and when to enter `bmad-sprint-planning`
+   - If AI-native issues will own execution, make the plan clear enough for `/to-issues` to create vertical slices
 
 5. **Write or update**
    - Create the chosen Plan file

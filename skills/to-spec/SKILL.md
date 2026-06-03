@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: Converts a feature PRD, plan, or conversation context into `docs/features/<feature>/SPEC.md` with functional behavior, technical contracts, edge cases, and executable verification commands. Use when user wants to write a spec, turn PRD into implementation-ready requirements, define API/data/state behavior, or prepare input for `to-issues`.
+description: Converts a feature PRD, plan, BMad architecture/epics/stories output, or conversation context into `docs/features/<feature>/SPEC.md` with functional behavior, technical contracts, edge cases, and executable verification commands. Use when user wants to write a spec, turn PRD into implementation-ready requirements, promote BMad technical findings into the formal AI-native document system, define API/data/state behavior, or prepare input for `to-issues`.
 ---
 
 # To Spec
@@ -10,13 +10,15 @@ description: Converts a feature PRD, plan, or conversation context into `docs/fe
 ## Workflow
 
 1. **Load repo workflow**
-   - Read `AGENTS.md`
+   - Read the repo's actual agent adapter if present, such as `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/`, or `.github/copilot-instructions.md`
    - Read `docs/agents/document-system.md` and `docs/agents/domain.md` if they exist
    - Read `CONTEXT.md` and relevant `docs/adr/`
+   - If source material comes from BMad or `_bmad-output/`, read `docs/BMAD_INTEGRATION.md` and `docs/LEVEL3_BMAD_WORKFLOW.md`
 
 2. **Find source material**
    - Prefer `docs/features/<feature>/PRD.md`
    - Also read `docs/features/<feature>/PLAN.md` if present
+   - If BMad was used, read relevant BMad PRD, architecture, epics/stories, readiness, review, or story files as source material
    - If no PRD exists, use conversation context and mark assumptions explicitly
 
 3. **Explore code only as needed**
@@ -28,6 +30,8 @@ description: Converts a feature PRD, plan, or conversation context into `docs/fe
    - Describe external behavior, not internal implementation steps
    - Include functional scenarios, state transitions, business rules, error scenarios, data model, API contract, validation rules, and verification commands
    - Do not invent product scope that is absent from the PRD; put uncertain scope under `Open Questions`
+   - Promote only stable BMad conclusions into `SPEC.md`; BMad task ordering, story execution notes, and transient review notes stay in `_bmad-output/` or control issues
+   - If BMad output conflicts with existing `docs/`, stop and surface the conflict; update `docs/` only after the chosen conclusion is clear
 
 5. **Write or update**
    - Create `docs/features/<feature>/SPEC.md`
