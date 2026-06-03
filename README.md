@@ -1,10 +1,12 @@
 # AI Native Doc System
 
-AI Native Doc System 是一套面向 AI 辅助开发的 Markdown 文档系统和 skill 工作流。它以 `AGENTS.md` 作为 agent 入口，把领域知识、架构决策、功能需求、规格说明和可执行任务统一维护在仓库内，让 AI 在编码前先读懂项目上下文。
+AI Native Doc System 是一套面向 AI 辅助开发的 Markdown 文档系统和 skill 工作流。它通过项目已有的工具入口文件（如 `AGENTS.md`、`CLAUDE.md` 或其他 agent adapter）把领域知识、架构决策、功能需求、规格说明和可执行任务统一维护在仓库内，让 AI 在编码前先读懂项目上下文。
 
 ## 仓库内容
 
-- `docs/AI_DOCUMENT_SYSTEM.md`：完整的 AI-native 文档系统规范。
+- `docs/AI_DOCUMENT_SYSTEM.md`：AI-native 文档系统核心规范。
+- `docs/BMAD_INTEGRATION.md`：BMad 与 AI-native 文档系统的真相源、晋升和冲突规则。
+- `docs/LEVEL3_BMAD_WORKFLOW.md`：严肃项目中的 BMad + AI-native 节点流程。
 - `.claude-plugin/plugin.json`：当前 active skills manifest。
 - `skills/`：以本仓库 AI-native 文档系统为准整合后的 skill 集合。
 
@@ -43,7 +45,7 @@ AI Native Doc System 是一套面向 AI 辅助开发的 Markdown 文档系统和
 
 ```text
 /
-├── AGENTS.md
+├── AGENTS.md / CLAUDE.md / other agent adapter
 ├── CONTEXT.md
 ├── README.md
 ├── docs/

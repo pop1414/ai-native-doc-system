@@ -315,3 +315,14 @@ AI 在开始任务时应检查：
 - 功能足够清楚时，PRD 可以很短。
 - AI 要独立实现前，Spec 和验证命令不能省。
 - 具体输出格式由对应 producer skill 决定，职责边界不要混用。
+
+---
+
+## 8. 可选 BMad 扩展
+
+AI-native 文档系统本身不依赖 BMad。需要更强复杂性展开、readiness、story cycle 或 review gate 时，可以启用 BMad 扩展。
+
+- 融合规则见 `BMAD_INTEGRATION.md`。
+- Level 3 节点流程见 `LEVEL3_BMAD_WORKFLOW.md`。
+
+BMad 输出不是正式真相源。它提出、拆解、审计和记录执行；正式约束必须晋升到 `docs/` 中对应的 AI-native 文档后才生效。
