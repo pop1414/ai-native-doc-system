@@ -1,17 +1,18 @@
 ---
 name: setup-ai-document-system
-description: Sets up an `## Agent skills` block in AGENTS.md and `docs/agents/` so engineering skills share one repo-specific issue tracker, triage vocabulary, domain layout, and AI-native document workflow. Run before first use of `to-prd`, `to-plan`, `to-spec`, `to-issues`, `triage`, `diagnose`, `tdd`, `improve-codebase-architecture`, or `zoom-out` — or if those skills appear to be missing context about `docs/features`, labels, or domain docs.
-disable-model-invocation: true
+description: Sets up repo-local adapters and `docs/agents/` configuration so engineering skills share one issue tracker, triage vocabulary, domain layout, AI-native document workflow, and optional BMad Level 3 extension. Run before first use of `to-prd`, `to-plan`, `to-spec`, `to-issues`, `triage`, `diagnose`, `tdd`, `improve-codebase-architecture`, or `zoom-out`, or when those skills appear to be missing context about `docs/features`, labels, domain docs, BMad story cycle boundaries, or agent entry files such as `AGENTS.md` / `CLAUDE.md`.
 ---
 
 # Setup AI Document System
 
-搭建 engineering skills 依赖的每仓库配置：
+搭建 engineering skills 依赖的每仓库配置。这个 skill 配置的是“项目内文档系统”，不是某个 agent 工具的固定入口。
 
 - **Issue tracker** — issues 存放在哪里（默认 GitHub；也原生支持 `docs/features/<feature>/issues/` 本地 markdown）
 - **Triage labels** — 五个 canonical triage roles 使用的字符串
 - **Domain docs** — `CONTEXT.md`、ADRs 和 feature docs 的位置，以及读取它们的消费规则
 - **Document system** — `to-prd`、`to-plan`、`to-spec`、`to-issues`、`grill-with-docs` 如何组成同一条文档链
+- **Agent adapter** — `AGENTS.md`、`CLAUDE.md` 或其他工具入口如何指向 `docs/agents/*.md`
+- **Optional BMad Level 3** — 复杂项目中如何把 BMad 作为展开、审计和执行层接入 AI-native 文档系统
 
 这是 prompt-driven skill，不是确定性脚本。先探索，展示发现，和用户确认，然后再写入。
 
@@ -22,16 +23,18 @@ disable-model-invocation: true
 查看当前 repo，理解起始状态。读取已有内容，不要假设：
 
 - `git remote -v` 和 `.git/config` — 这是 GitHub repo 吗？是哪一个？
-- repo 根目录的 `AGENTS.md` — 是否存在？其中是否已经有 `## Agent skills` section？
+- repo 根目录常见 agent adapter 文件：`AGENTS.md`、`CLAUDE.md`、`.cursor/rules/`、`.github/copilot-instructions.md` 等。它们是否存在？是否已经指向 `docs/agents/*.md`？
 - repo 根目录的 `CONTEXT.md` 和 `CONTEXT-MAP.md`
 - `docs/adr/` 以及任何 `src/*/docs/adr/` 目录
 - `docs/AI_DOCUMENT_SYSTEM.md`
+- `docs/BMAD_INTEGRATION.md` 和 `docs/LEVEL3_BMAD_WORKFLOW.md`
 - `docs/features/` 和 `docs/plans/`
 - `docs/agents/` — 这个 skill 之前是否已经输出过内容？
+- `_bmad-output/implementation-artifacts/sprint-status.yaml` 和 BMad story files — 是否已经启用 BMad story cycle？
 
 ### 2. Present findings and ask
 
-总结现有什么、缺什么。然后带用户逐一完成四个决策：每次只展示一个 section，拿到用户回答后再进入下一个。不要一次性倾倒全部四个。
+总结现有什么、缺什么。然后带用户逐一完成五个决策：每次只展示一个 section，拿到用户回答后再进入下一个。不要一次性倾倒全部五个。
 
 假设用户不知道这些术语是什么意思。每个 section 先用简短说明开头（它是什么、为什么这些 skills 需要它、选择不同选项会改变什么），然后展示选项和默认值。
 
@@ -75,37 +78,49 @@ disable-model-invocation: true
 
 默认使用 AI-native Markdown 结构：
 
-- `AGENTS.md` 作为入口
+- agent adapter（例如 `AGENTS.md`、`CLAUDE.md`、Cursor rules）只作为入口指针
 - `CONTEXT.md` + `docs/adr/` 作为领域和架构基准
 - `docs/features/<feature>/PRD.md`
 - `docs/plans/<plan>.md` 或 `docs/features/<feature>/PLAN.md`（可选）
 - `docs/features/<feature>/SPEC.md`
 - `docs/features/<feature>/issues/`
 
+**Section E — Optional BMad Level 3 extension.**
+
+> Explainer: BMad 可以作为复杂项目的展开、readiness、story cycle、review 和 retro 层。AI-native `docs/` 仍是长期真相源；BMad 输出进入 `_bmad-output/`，只有晋升到 `docs/` 后才成为正式约束。启用 BMad story cycle 时，BMad stories 是执行队列，local issues 只记录 blocker、HITL、跨 story 风险、技术债、review follow-up 和 documentation fix。
+
+确认是否启用 BMad extension：
+
+- **Disabled** — 仅使用 AI-native 文档链。
+- **Enabled, AI-native issues remain execution queue** — BMad 只用于复杂性展开、readiness、review 或 retro；实现仍走 local issues。
+- **Enabled, BMad story cycle owns execution queue** — `_bmad-output/implementation-artifacts/sprint-status.yaml` 和 story files 是执行编排层；issues 只是控制面板。
+
 ### 3. Confirm and edit
 
 向用户展示草稿：
 
-- 要添加到 `AGENTS.md` 中的 `## Agent skills` block（选择规则见 step 4）
+- 要写入或更新的 agent adapter 指针（选择规则见 step 4）
 - `docs/agents/issue-tracker.md`、`docs/agents/triage-labels.md`、`docs/agents/domain.md`、`docs/agents/document-system.md` 的内容
 
 允许用户在写入前修改。
 
 ### 4. Write
 
-**选择要编辑的文件：**
+**选择 agent adapter：**
 
-- 如果 `AGENTS.md` 存在，编辑它。
-- 如果 `AGENTS.md` 不存在，询问用户是否创建；不要替用户选择。
+- 如果 repo 已有 `AGENTS.md`、`CLAUDE.md` 或其他 agent entry file，优先更新用户实际使用的入口。
+- 如果多个入口同时存在，询问用户本次更新哪个，或是否都只加入同一段简短指针。
+- 如果没有入口文件，询问用户是否创建；不要替用户选择默认文件名。
+- 如果用户不想写任何 adapter 文件，只写 `docs/agents/*.md`，并在完成信息中说明后续 agent 需要手动读取这些文件。
 
-如果所选文件已经有 `## Agent skills` block，就原地更新其内容，而不是追加重复 block。不要覆盖周围 section 的用户编辑。
+如果所选文件已经有 `## Agent skills`、`## AI-native document system` 或类似 block，就原地更新其内容，而不是追加重复 block。不要覆盖周围 section 的用户编辑。
 
-如果 `## Agent skills` block 中已有未列入模板的自定义子章节，保留它们；只更新本 skill 管理的子章节。
+如果 block 中已有未列入模板的自定义子章节，保留它们；只更新本 skill 管理的子章节。
 
-Block：
+Adapter block：
 
 ```markdown
-## Agent skills
+## AI-native document system
 
 ### Document loading order
 
@@ -116,6 +131,7 @@ Block：
 3. `docs/agents/issue-tracker.md`
 4. `docs/agents/triage-labels.md`
 5. 当前任务相关的 `CONTEXT.md`、`docs/adr/`、`docs/features/<feature>/...`
+6. 如果启用 BMad Level 3，再读取 `docs/BMAD_INTEGRATION.md` 和 `docs/LEVEL3_BMAD_WORKFLOW.md`
 
 ### Issue tracker
 
@@ -132,6 +148,10 @@ Block：
 ### Project document system
 
 [one-line summary of the AI-native document workflow]. See `docs/agents/document-system.md`.
+
+### BMad extension
+
+[disabled, or one-line summary of the selected BMad mode]. See `docs/BMAD_INTEGRATION.md` and `docs/LEVEL3_BMAD_WORKFLOW.md`.
 ```
 
 然后写入四个 docs files：
@@ -149,8 +169,15 @@ Block：
 - [triage-labels.md](./triage-labels.md) — label mapping
 - [domain.md](./domain.md) — domain doc consumer rules + layout
 - [document-system.md](./document-system.md) — skill workflow + document chain
+- [bmad-integration.md](./bmad-integration.md) — optional BMad integration rules
+- [level3-bmad-workflow.md](./level3-bmad-workflow.md) — optional Level 3 node workflow
 
 对于 “other” issue trackers，根据用户描述从头写 `docs/agents/issue-tracker.md`。
+
+如果启用 BMad extension 且 repo 中还没有框架文档，创建或复制最小版本：
+
+- `docs/BMAD_INTEGRATION.md` — 真相源、晋升规则、Issue / Story 分层
+- `docs/LEVEL3_BMAD_WORKFLOW.md` — Level 3 节点流程、完成标准、下一步 skill
 
 ### 5. Done
 
